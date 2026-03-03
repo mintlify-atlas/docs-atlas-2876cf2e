@@ -1,80 +1,200 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get Perplexica running in minutes and perform your first AI-powered search.
 ---
 
-## Get started in three steps
+This guide will help you get Perplexica up and running quickly using Docker, the recommended installation method.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before you begin, ensure you have:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+- Docker installed and running on your system
+- A compatible AI provider (Ollama for local models, or API keys for OpenAI/Claude/Groq)
 
-### Step 2: Deploy your changes
+<Info>
+  Don't have Docker? Download it from [docker.com](https://www.docker.com/get-started). The Docker installation includes both Perplexica and SearxNG, so no additional setup is required.
+</Info>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+## Installation
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+<Steps>
+  <Step title="Run Perplexica with Docker">
+    Pull and start the Perplexica container with a single command:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    docker run -d -p 3000:3000 -v perplexica-data:/home/perplexica/data --name perplexica itzcrazykns1337/perplexica:latest
+    ```
 
-### Step 3: Go live
+    This command:
+    - Downloads the latest Perplexica image (includes bundled SearxNG)
+    - Runs the container in detached mode (`-d`)
+    - Maps port 3000 to your local machine (`-p 3000:3000`)
+    - Creates a persistent volume for your data (`-v perplexica-data:/home/perplexica/data`)
+    - Names the container `perplexica` for easy management
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    <Note>
+      The image includes both Perplexica and SearxNG, so no additional setup is required. The volume flag creates persistent storage for your data and uploaded files.
+    </Note>
+  </Step>
 
-## Next steps
+  <Step title="Access the web interface">
+    Once the container is running, open your browser and navigate to:
 
-Now that you have your docs running, explore these key features:
+    ```
+    http://localhost:3000
+    ```
+
+    You should see the Perplexica setup screen.
+  </Step>
+
+  <Step title="Configure your AI provider">
+    On the setup screen, configure your preferred AI provider:
+
+    <Tabs>
+      <Tab title="Ollama (Local)">
+        **Using Ollama for local LLMs:**
+
+        1. Ensure Ollama is running on your system
+        2. Set the API URL based on your OS:
+           - **Windows/Mac**: `http://host.docker.internal:11434`
+           - **Linux**: `http://<your-private-ip>:11434`
+        3. Enter the model name (e.g., `llama2`, `mistral`)
+        4. Put any value in the API key field (required even if not used)
+
+        <Warning>
+          **Linux users**: You need to expose Ollama to the network. Add `Environment="OLLAMA_HOST=0.0.0.0:11434"` to `/etc/systemd/system/ollama.service`, then run:
+          ```bash
+          systemctl daemon-reload
+          systemctl restart ollama
+          ```
+        </Warning>
+      </Tab>
+
+      <Tab title="OpenAI">
+        **Using OpenAI:**
+
+        1. Enter your OpenAI API key
+        2. Select your preferred model (e.g., `gpt-4`, `gpt-3.5-turbo`)
+        3. API URL: `https://api.openai.com/v1`
+      </Tab>
+
+      <Tab title="Anthropic Claude">
+        **Using Anthropic Claude:**
+
+        1. Enter your Anthropic API key
+        2. Select your preferred model (e.g., `claude-3-opus`, `claude-3-sonnet`)
+        3. Configure the API endpoint in settings
+      </Tab>
+
+      <Tab title="Groq">
+        **Using Groq:**
+
+        1. Enter your Groq API key
+        2. Select your preferred model
+        3. Configure the API endpoint in settings
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Perform your first search">
+    Once configured, you're ready to search!
+
+    1. Enter a query in the search box
+    2. Choose your search mode:
+       - **Speed Mode**: Quick answers for simple queries
+       - **Balanced Mode**: Best for everyday searches
+       - **Quality Mode**: Deep research with comprehensive results
+    3. Select your source:
+       - Web search
+       - Discussions (forums, Reddit, etc.)
+       - Academic papers
+    4. Press Enter or click Search
+
+    Perplexica will analyze your query, search relevant sources, and provide an AI-generated answer with citations.
+  </Step>
+</Steps>
+
+## What's next?
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Explore search modes" icon="sliders">
+    Learn how to use Speed, Balanced, and Quality modes effectively for different types of queries.
+  </Card>
+  
+  <Card title="Upload files" icon="file-arrow-up">
+    Ask questions about your PDFs, documents, and images by uploading them directly.
+  </Card>
+  
+  <Card title="Use widgets" icon="grid-2">
+    Get instant answers for weather, calculations, stock prices, and more with built-in widgets.
+  </Card>
+  
+  <Card title="Search history" icon="clock-rotate-left">
+    Access your previous searches and continue your research where you left off.
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Using your own SearxNG instance
+
+If you already have SearxNG running, you can use the slim version of Perplexica:
+
+```bash
+docker run -d -p 3000:3000 -e SEARXNG_API_URL=http://your-searxng-url:8080 -v perplexica-data:/home/perplexica/data --name perplexica itzcrazykns1337/perplexica:slim-latest
+```
+
+<Warning>
+  Make sure your SearxNG instance has:
+  - JSON format enabled in the settings
+  - Wolfram Alpha search engine enabled
+</Warning>
+
+Replace `http://your-searxng-url:8080` with your actual SearxNG URL, then configure your AI provider settings at http://localhost:3000.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Container won't start">
+    Check if port 3000 is already in use:
+    ```bash
+    docker ps
+    ```
+    
+    If needed, use a different port:
+    ```bash
+    docker run -d -p 8080:3000 -v perplexica-data:/home/perplexica/data --name perplexica itzcrazykns1337/perplexica:latest
+    ```
+    Then access Perplexica at `http://localhost:8080`
+  </Accordion>
+
+  <Accordion title="Ollama connection errors">
+    1. Verify Ollama is running: `ollama list`
+    2. Check the API URL matches your OS:
+       - Windows/Mac: `http://host.docker.internal:11434`
+       - Linux: `http://<your-private-ip>:11434`
+    3. For Linux, ensure Ollama is exposed to the network (see Step 3)
+    4. Verify the port (11434) is not blocked by your firewall
+  </Accordion>
+
+  <Accordion title="No search results">
+    1. Verify your AI provider configuration is correct
+    2. Check that you have API credits (for cloud providers)
+    3. Ensure the SearxNG service is running (bundled with Docker image)
+    4. Check Docker logs: `docker logs perplexica`
+  </Accordion>
+
+  <Accordion title="API key errors">
+    For local OpenAI-API-compliant servers:
+    1. Server must run on `0.0.0.0` (not `127.0.0.1`)
+    2. Verify the correct model name is loaded
+    3. Put something in the API key field (required even if not used)
+  </Accordion>
+</AccordionGroup>
+
+## Need more help?
+
+For detailed installation options, configuration, and advanced setup, see the [installation guide](/installation).
+
+Join our community:
+- **Discord**: [discord.gg/EFwsmQDgAu](https://discord.gg/EFwsmQDgAu)
+- **GitHub Issues**: [github.com/ItzCrazyKns/Perplexica/issues](https://github.com/ItzCrazyKns/Perplexica/issues)

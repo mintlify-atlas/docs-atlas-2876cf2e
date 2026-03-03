@@ -1,0 +1,141 @@
+---
+title: Videos endpoint
+description: Search for videos using AI-powered query understanding
+---
+
+The videos endpoint allows you to search for videos using AI to understand and refine your query based on conversation context.
+
+## Endpoint
+
+<CodeGroup>
+```bash POST /api/videos
+http://localhost:3000/api/videos
+```
+</CodeGroup>
+
+<Note>Replace `localhost:3000` with your Perplexica instance URL if running on a different host or port.</Note>
+
+## Request body
+
+<ParamField body="query" type="string" required>
+  The video search query.
+</ParamField>
+
+<ParamField body="chatModel" type="object" required>
+  Defines the chat model to be used for understanding and refining the query. Get available providers and models from the `/api/providers` endpoint.
+  
+  <Expandable title="properties">
+    <ParamField body="providerId" type="string" required>
+      The UUID of the provider. You can get this from the `/api/providers` endpoint response.
+    </ParamField>
+    
+    <ParamField body="key" type="string" required>
+      The model key/identifier (e.g., `gpt-4o-mini`, `llama3.1:latest`). Use the `key` value from the provider's `chatModels` array.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="chatHistory" type="array">
+  An array of message pairs representing the conversation history. Each pair consists of a role (either `human` or `assistant`) and the message content.
+  
+  Example:
+  ```json
+  [
+    ["human", "Show me videos about space exploration"],
+    ["assistant", "Here are some videos about space exploration..."]
+  ]
+  ```
+</ParamField>
+
+## Response
+
+<ResponseField name="videos" type="array">
+  A list of video search results. The structure of each video object depends on the search provider's response format.
+</ResponseField>
+
+## Request example
+
+<CodeGroup>
+```bash cURL
+curl -X POST http://localhost:3000/api/videos \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "how to train a dog",
+    "chatModel": {
+      "providerId": "550e8400-e29b-41d4-a716-446655440000",
+      "key": "gpt-4o-mini"
+    },
+    "chatHistory": []
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('http://localhost:3000/api/videos', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    query: 'how to train a dog',
+    chatModel: {
+      providerId: '550e8400-e29b-41d4-a716-446655440000',
+      key: 'gpt-4o-mini'
+    },
+    chatHistory: []
+  })
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    'http://localhost:3000/api/videos',
+    json={
+        'query': 'how to train a dog',
+        'chatModel': {
+            'providerId': '550e8400-e29b-41d4-a716-446655440000',
+            'key': 'gpt-4o-mini'
+        },
+        'chatHistory': []
+    }
+)
+
+data = response.json()
+print(data)
+```
+</CodeGroup>
+
+## Response example
+
+```json
+{
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=example1",
+      "title": "Complete Dog Training Guide",
+      "thumbnail": "https://example.com/thumb1.jpg",
+      "duration": "15:30"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=example2",
+      "title": "How to Train Your Puppy - Beginner's Guide",
+      "thumbnail": "https://example.com/thumb2.jpg",
+      "duration": "22:45"
+    }
+  ]
+}
+```
+
+<Note>
+  The AI model processes your query and conversation history to refine the search and return more relevant results.
+</Note>
+
+## Error responses
+
+<ResponseField name="500" type="Internal Server Error">
+  Returned if an error occurs while searching videos.
+</ResponseField>
