@@ -1,0 +1,121 @@
+{
+  "projectType": "saas",
+  "projectName": "Perplexica",
+  "projectDescription": "A privacy-focused AI-powered answering engine with cited sources that runs on your own hardware.",
+  "theme": "palm",
+  "primaryColor": "#8B5CF6",
+  "lightColor": "#A78BFA",
+  "darkColor": "#6D28D9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/search-modes",
+              "features/search-sources",
+              "features/widgets",
+              "features/file-uploads",
+              "features/search-history",
+              "features/discover"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/models-and-providers",
+              "configuration/searxng",
+              "configuration/settings",
+              "configuration/environment-variables"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/docker",
+              "deployment/manual",
+              "deployment/one-click",
+              "deployment/updating",
+              "deployment/troubleshooting"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/architecture",
+              "advanced/how-it-works",
+              "advanced/browser-search-engine",
+              "advanced/contributing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api/overview",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/search",
+              "api/providers",
+              "api/images",
+              "api/videos",
+              "api/chat"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "api/streaming",
+              "api/error-handling"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI-powered search with multiple LLM providers (Ollama, OpenAI, Claude, Gemini, Groq)",
+    "Three search modes: Speed, Balanced, and Quality",
+    "Multiple search sources: Web, Academic, and Discussions",
+    "Smart widgets for weather, calculations, and stock prices",
+    "SearxNG-powered web search for privacy",
+    "Image and video search capabilities",
+    "File upload support (PDFs, documents, images)",
+    "Domain-specific search filtering",
+    "Smart search suggestions",
+    "Discover feed for trending content",
+    "Local search history",
+    "Citation-backed answers"
+  ],
+  "publicApiSurface": [
+    "POST /api/search - Main search endpoint with streaming support",
+    "GET /api/providers - List available LLM providers and models",
+    "POST /api/chat - Interactive chat interface endpoint",
+    "POST /api/images - Image search endpoint",
+    "POST /api/videos - Video search endpoint",
+    "GET /api/chats - List all chat conversations",
+    "POST /api/suggestions - Get search suggestions",
+    "POST /api/uploads - Upload files for search",
+    "GET /api/config - Get application configuration",
+    "GET /api/weather - Weather widget data",
+    "GET /api/discover - Discover feed content"
+  ]
+}
